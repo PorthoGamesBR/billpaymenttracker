@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Payment Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <header> 
+            <h1>Bill Payment Tracker</h1>
+            <p>Keep track of your utility bills and credit card payments</p>
+        </header>
+        
+        <div class="bill-categories">
+            <!-- Utility Bills Section -->
+            <div class="bill-category">
+                <h2 class="category-title">Utility Bills</h2>
+                <div id="utility-bills-container">
+                    <div class="bill-card" data-th-each="conta: ${contasUtility}">
+                        <div class="bill-info"  >
+                                <div class="bill-title" data-th-text="${conta.name}">Title</div>
+                            </div>
+                            <div class="bill-status">
+                                <div class="status-due-date" data-th-text="${{conta.dueDate}}">dueDate</div>
+                                <button th:id="${conta.id}" 
+                                class="status-btn"
+                                data-th-classappend="${#strings.replace(#strings.replace(#strings.toLowerCase(conta.status), ' ', '-'),'à','a')}" 
+                                data-th-text="${conta.status}">status</button>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Credit Cards Section -->
+            <div class="bill-category">
+                <h2 class="category-title">Credit Cards</h2>
+                <div id="credit-cards-container">
+                    <div class="bill-card" data-th-each="conta: ${contasCartao}">
+                        <div class="bill-info"  >
+                                <div class="bill-title" data-th-text="${conta.name}">Title</div>
+                            </div>
+                             <div class="bill-status">
+                                <div class="status-due-date" data-th-text="${{conta.dueDate}}">dueDate</div>
+                                <button th:id="${conta.id}" 
+                                class="status-btn"
+                                data-th-classappend="${#strings.replace(#strings.replace(#strings.toLowerCase(conta.status), ' ', '-'), 'à','a')}" 
+                                data-th-text="${conta.status}">status</button>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for uploading proof of payment -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Upload Proof of Payment</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="payment-file">Select proof of payment (image or PDF)</label>
+                    <input type="file" id="payment-file" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
