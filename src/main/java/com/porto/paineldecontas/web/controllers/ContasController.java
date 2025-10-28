@@ -44,16 +44,19 @@ public class ContasController {
         this.dueDayService = dueDayService;
         var currentDateTime = LocalDateTime.now();
         var contasMes = contaMesService.getContasByMesAno(currentDateTime.getMonthValue(), currentDateTime.getYear());
-        //TESTE, remover depois
+        // A regra é que se algum dia estiver além do dia 19, é do mes anterior (pois dia 20 o mês vira)
+        // NOTE: Ver se vale a pena colocar essa regra em outro lugar. Talvez um ContasService que já faça tudo isso 
         for (var cm: contasMes) {
+            var day = dueDayService.getDayByBillName(cm.getName()).get().getDay();
+            var month = day <= 19 ? cm.getMonth() : cm.getMonth() - 1;
             contas.add(new Conta(
                 cm.getId(), 
                 cm.getName(), 
                 Date.valueOf(
                     LocalDate.of(
                         cm.getYear(),
-                        cm.getMonth(), 
-                        dueDayService.getDayByBillName(cm.getName()).get().getDay())), 
+                        month, 
+                        day)), 
                 cm.getStatus().
                 getStatus()
             ));
